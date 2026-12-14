@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mamahoneys Crochet — Rajutan Homemade Hangat & Estetis</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Konfigurasi Warna Brand (Biru Toska & Krem Hangat) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        toska: {
+                            50: '#F0FDFA',
+                            100: '#CCFBF1',
+                            200: '#99F6E4',
+                            500: '#14B8A6',
+                            600: '#0D9488',
+                            700: '#0F766E',
+                            800: '#115E59',
+                        },
+                        krem: {
+                            50: '#FDFBF7',
+                            100: '#F5EFE6',
+                            200: '#EAE0D2',
+                            300: '#D8C9B4',
+                        },
+                        charcoal: {
+                            800: '#44403C',
+                            900: '#292524',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Transisi lembut untuk pergantian foto tas & karakter */
+        .fade-img {
+            transition: opacity 0.28s ease-in-out, transform 0.35s ease;
+        }
+        .fade-out {
+            opacity: 0.25;
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body class="bg-krem-50 text-charcoal-900 font-sans antialiased selection:bg-toska-100 selection:text-toska-800">
+
+    <!-- ==================== NAVBAR RESPONSIF ==================== -->
+    <header class="sticky top-0 z-40 bg-krem-50/90 backdrop-blur-md border-b border-krem-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-toska-600 text-krem-50 flex items-center justify-center shadow-sm group-hover:bg-toska-700 transition-colors">
+                        <!-- Ikon Gulungan Benang -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M5.6 5.6c4.5 1.5 9.3 6.3 10.8 10.8"/>
+                            <path d="M18.4 5.6c-4.5 1.5-9.3 6.3-10.8 10.8"/>
+                            <path d="M12 3c2.5 5 2.5 13 0 18"/>
+                            <path d="M18 19l3 2"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-heading font-bold text-xl sm:text-2xl tracking-tight text-charcoal-900 block leading-none">Mamahoneys Crochet</span>
+                        <span class="text-[11px] font-semibold uppercase tracking-widest text-toska-600 mt-0.5 block">100% Handmade Craft</span>
+                    </div>
+                </a>
+
+                <!-- Menu Navigasi Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-charcoal-800">
+                    <a href="#katalog" class="hover:text-toska-600 transition-colors">Katalog Produk</a>
+                    <a href="#custom-order" class="hover:text-toska-600 transition-colors">Custom Order</a>
+                    <a href="#panduan" class="hover:text-toska-600 transition-colors">Panduan Pembeli</a>
+                </nav>
+
+                <!-- Tombol CTA Instagram & Toggle Mobile -->
+                <div class="flex items-center gap-3">
+                    <a href="https://instagram.com/mamahoneyscrochet" target="_blank" rel="noopener noreferrer" 
+                       class="hidden sm:inline-flex items-center gap-2 bg-toska-600 hover:bg-toska-700 text-white font-semibold text-sm px-5 py-2.5 rounded-full shadow-sm hover:shadow transition-all">
+                        <i class="fa-brands fa-instagram text-base"></i>
+                        <span>@mamahoneyscrochet</span>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-krem-100 text-charcoal-900 hover:bg-krem-200 transition-colors">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-krem-100 border-b border-krem-200 px-4 pt-2 pb-5 space-y-2.5">
+            <a href="#katalog" class="mobile-link block px-3.5 py-2.5 rounded-xl font-semibold text-charcoal-900 hover:bg-krem-200">Katalog Produk</a>
+            <a href="#custom-order" class="mobile-link block px-3.5 py-2.5 rounded-xl font-semibold text-charcoal-900 hover:bg-krem-200">Custom Order</a>
+            <a href="#panduan" class="mobile-link block px-3.5 py-2.5 rounded-xl font-semibold text-charcoal-900 hover:bg-krem-200">Panduan Pembeli</a>
+            <a href="https://instagram.com/mamahoneyscrochet" target="_blank" rel="noopener noreferrer"
+               class="flex items-center justify-center gap-2 w-full bg-toska-600 text-white font-semibold py-3 rounded-xl shadow-sm">
+                <i class="fa-brands fa-instagram"></i>
+                <span>DM @mamahoneyscrochet</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative overflow-hidden py-12 sm:py-20 lg:py-24 bg-gradient-to-b from-krem-100 via-krem-50 to-krem-50">
+        <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-toska-100/70 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 -left-20 w-72 h-72 rounded-full bg-krem-200/80 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Kolom Teks Hero -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-toska-100 text-toska-800 text-xs sm:text-sm font-bold mb-6">
+                        <span class="w-2 h-2 rounded-full bg-toska-600 animate-pulse"></span>
+                        100% Handmade Rajutan Tangan
+                    </div>
+                    <h1 class="font-heading font-bold text-3xl sm:text-5xl lg:text-[3.35rem] text-charcoal-900 leading-[1.15] mb-5">
+                        Kehangatan Karya Rajut <span class="text-toska-600 italic">Homemade</span> yang Penuh Cerita
+                    </h1>
+                    <p class="text-base sm:text-lg text-charcoal-800 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+                        Setiap karya dari <strong>Mamahoneys Crochet</strong> dirajut secara manual dengan benang pilihan yang lembut, padat, dan rapi. Cocok dijadikan pemanis tas, gantungan kunci sehari-hari, maupun hadiah spesial untuk orang tersayang.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#katalog" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-toska-600 hover:bg-toska-700 text-white font-semibold px-7 py-3.5 rounded-full shadow-md hover:shadow-lg transition-all">
+                            <span>Eksplorasi Katalog</span>
+                            <i class="fa-solid fa-arrow-down text-sm"></i>
+                        </a>
+                        <a href="https://instagram.com/mamahoneyscrochet" target="_blank" rel="noopener noreferrer" 
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-krem-50 hover:bg-krem-100 text-charcoal-900 border-2 border-toska-600/30 font-semibold px-7 py-3.5 rounded-full transition-all">
+                            <i class="fa-brands fa-instagram text-toska-600 text-lg"></i>
+                            <span>Request Custom</span>
+                        </a>
+                    </div>
+
+                    <!-- Highlight Keunggulan -->
+                    <div class="mt-10 pt-8 border-t border-krem-200 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-center lg:text-left">
+                        <div>
+                            <p class="font-heading font-bold text-lg sm:text-xl text-toska-700">Benang Lembut</p>
+                            <p class="text-xs sm:text-sm text-charcoal-800">Nyaman & tidak berbulu</p>
+                        </div>
+                        <div>
+                            <p class="font-heading font-bold text-lg sm:text-xl text-toska-700">Rajutan Padat</p>
+                            <p class="text-xs sm:text-sm text-charcoal-800">Bentuk kokoh & rapi</p>
+                        </div>
+                        <div>
+                            <p class="font-heading font-bold text-lg sm:text-xl text-toska-700">Custom Warna</p>
+                            <p class="text-xs sm:text-sm text-charcoal-800">Sesuai selera & gaya</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Visual Showcase Utama (Menggunakan Foto Produk Asli) -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md">
+                        <div class="bg-krem-100 rounded-3xl p-5 sm:p-6 shadow-xl border border-krem-200">
+                            <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-krem-200 relative border border-krem-200">
+                                <img src="foto4.jpeg" 
+                                     onerror="this.onerror=null; this.src='foto4.jpeg.jpeg';"
+                                     alt="Koleksi Hand Bag Crochet Mamahoneys" 
+                                     class="w-full h-full object-cover">
+                                <span class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 text-xs font-bold tracking-wide uppercase text-toska-800 bg-krem-50/95 backdrop-blur-sm px-3.5 py-1.5 rounded-full shadow">
+                                    <i class="fa-solid fa-heart text-rose-500"></i> Crafted by Mamahoneys
+                                </span>
+                            </div>
+                            <div class="mt-4 flex items-center justify-between px-1">
+                                <div>
+                                    <p class="font-heading font-bold text-lg text-charcoal-900">Koleksi Terbaru 2026</p>
+                                    <p class="text-xs text-charcoal-800">Keychain Kue, Buah, Karakter & Tas Rajut</p>
+                                </div>
+                                <span class="px-3 py-1 rounded-xl bg-toska-600 text-white text-xs font-bold">
+                                    Pre-Order
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MENU / KATALOG PENJELASAN PRODUK ==================== -->
+    <section id="katalog" class="py-16 sm:py-24 bg-krem-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header Section -->
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="text-toska-600 font-bold text-xs sm:text-sm uppercase tracking-widest">Katalog Produk</span>
+                <h2 class="font-heading font-bold text-3xl sm:text-4xl text-charcoal-900 mt-2 mb-4">
+                    Koleksi Rajutan Mamahoneys Crochet
+                </h2>
+                <p class="text-charcoal-800 text-sm sm:text-base leading-relaxed">
+                    Pilih jenis produk rajutan favorit Anda di bawah ini lengkap dengan rekomendasi palet warna benang yang paling banyak diminati.
+                </p>
+            </div>
+
+            <!-- Filter Kategori -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12" role="tablist" aria-label="Filter Kategori Produk">
+                <button onclick="filterProducts('all')" data-filter="all" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-toska-600 text-white shadow-sm">
+                    Semua Produk (5)
+                </button>
+                <button onclick="filterProducts('keychain')" data-filter="keychain" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-krem-100 text-charcoal-800 hover:bg-krem-200">
+                    Keychain & Gantungan
+                </button>
+                <button onclick="filterProducts('bag')" data-filter="bag" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-krem-100 text-charcoal-800 hover:bg-krem-200">
+                    Tas Rajut (Hand & Crossbody)
+                </button>
+            </div>
+
+            <!-- Grid Produk -->
+            <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- ==================== 1. DONUT & CAKE KEYCHAIN ==================== -->
+                <article data-category="keychain" class="product-card bg-krem-100 rounded-3xl border border-krem-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="p-4 pb-0">
+                        <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-pink-100 border border-krem-200 group">
+                            <span class="absolute top-3 left-3 z-10 bg-toska-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                                01 • Keychain
+                            </span>
+                            <img src="foto1.jpeg" 
+                                 onerror="this.onerror=null; this.src='foto1.jpeg.jpeg';"
+                                 alt="Donut & Cake Keychain Mamahoneys Crochet" 
+                                 class="w-full h-full object-cover fade-img group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-heading font-bold text-xl text-charcoal-900 mb-2">
+                            Donut & Cake Keychain
+                        </h3>
+                        <p class="text-sm text-charcoal-800 leading-relaxed mb-5">
+                            Gantungan kunci berbentuk makanan manis yang menggemaskan dengan ring gantungan besi kokoh. Tersedia varian donat pink <em>icing</em> dengan taburan <em>sprinkles</em> warna-warni, serta <em>swiss roll</em> (bolu gulung) cokelat dan stroberi dengan aksen krim dan buah beri mungil.
+                        </p>
+
+                        <!-- Color Palette Rekomendasi Warna -->
+                        <div class="mt-auto pt-4 border-t border-krem-200">
+                            <p class="text-xs font-bold uppercase tracking-wider text-toska-700 mb-2.5">Rekomendasi Color Palette:</p>
+                            <div class="grid grid-cols-2 gap-2 mb-5">
+                                <div class="flex items-center gap-2 bg-krem-50 px-2.5 py-1.5 rounded-xl border border-krem-200">
+                                    <span class="w-4 h-4 rounded-full shrink-0 border border-black/10" style="background-color: #F9A8D4;"></span>
+                                    <span class="text-xs font-medium text-charcoal-900">Pink Pastel</span>
+                                </div>
+                                <div class="flex items-center gap-2 bg-krem-50 px-2.5 py-1.5 rounded-xl border border-krem-200">
+                                    <span class="w-4 h-4 rounded-full shrink-0 border border-black/10" style="background-color: #92400E;"></span>
+                                    <span class="text-xs font-medium text-charcoal-900">Cokelat Karamel</span>
+                                </div>
+                                <div class="flex items-center gap-2 bg-krem-50 px-2.5 py-1.5 rounded-xl border border-krem-200">
+                                    <span class="w-4 h-4 rounded-full shrink-0 border border-black/10" style="background-color: #FEF3C7;"></span>
+                                    <span class="text-xs font-medium text-charcoal-900">Krem Vanila</span>
+                                </div>
+                                <div class="flex items-center gap-2 bg-krem-50 px-2.5 py-1.5 rounded-xl border border-krem-200">
+                                    <span class="w-4 h-4 rounded-full shrink-0 border border-black/10" style="background-color: #6EE7B7;"></span>
+                                    <span class="text-xs font-medium text-charcoal-900">Mint</span>
+                                </div>
+                            </div>
+
+                            <a href="https://instagram.com/mamahoneyscrochet" target="_blank" rel="noopener noreferrer" 
+                               class="flex items-center justify-center gap-2 w-full bg-toska-600 hover:bg-toska-700 text-white font-semibold text-xs py-3 px-4 rounded-xl transition-colors shadow-sm">
+                                <i class="fa-brands fa-instagram"></i>
+                                <span>Pesan Donut & Cake Keychain</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ==================== 2. CHERRY CROCHET ==================== -->
+                <article data-category="keychain" class="product-card bg-krem-100 rounded-3xl border border-krem-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="p-4 pb-0">
+                        <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-pink-100 border border-krem-200 group">
+                            <span class="absolute top-3 left-3 z-10 bg-toska-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                                02 • Keychain
+                            </span>
+                            <img src="foto2.jpeg" 
+                                 onerror="this.onerror=null; this.src='foto2.jpeg.jpeg';"
+                                 alt="Cherry Crochet Mamahoneys Crochet" 
+                                 class="w-full h-full object-cover fade-img group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-heading font-bold text-xl text-charcoal-900 mb-2">
+                            Cherry Crochet
+                        </h3>
+                        <p class="text-sm text-charcoal-800 leading-relaxed mb-5">
+                            Gantungan rajut sepasang buah ceri ikonik dengan tangkai dan daun hijau yang menyatu. Terdiri dari dua bulatan ceri padat yang empuk, tersedia varian polos kuning/merah maupun varian wajah karakter menggemaskan dengan telinga mungil dan pipi merona.
+                        </p>
+
+                        <!-- Color Palette Rekomendasi Warna -->
+                        <div class="mt-auto pt-4 border-t border-krem-200">
+                            <p class="text-xs font-bold uppercase tracking-wider text-toska-700 mb-2.5">Rekomendasi Color Palette:</p>
+                            <div class="grid grid-cols-2 gap-2 mb-5">
+                                <div class="flex items-center gap-2 bg-krem-50 px-2.5 py-1.5 rounded-xl border border-krem-200">
+                                    <span class="w-4 h-4 rounded-full shrink-0 border border-black/10" style="background-color: #DC2626;"></span>
+                                    <span class="text-xs font-medium text-charcoal-900">Merah Ceri</span>
+                                </div>
+                                <div class="flex items-center gap-2 bg-krem-50 px-2.5 py-1.5 rounded-xl border border-krem-200">
+                                    <span class="w-4 h-4 rounded-full shrink-0 border border-black/10" style="background-color: #FBBF24;"></span>
+                                    <span class="text-xs font-medium text-charcoal-900">Kuning Cerah</span>
+                                </div>
+                                <div class="flex items-center gap-2 bg-krem-50 px-2.5 py-1.5 rounded-xl border border-krem-200">
+                                    <span class="w-4 h-4 rounded-full shrink-0 border border-black/10" style="background-color: #881337;"></span>
+                                    <span class="text-xs font-medium text-charcoal-900">Merah Marun</span>
+                                </div>
+                                <div class="flex items-center gap-2 bg-krem-50 px-2.5 py-1.5 rounded-xl border border-krem-200">
+                                    <span class="w-4 h-4 rounded-full shrink-0 border border-black/10" style="background-color: #16A34A;"></span>
+                                    <span class="text-xs font-medium text-charcoal-900">Hijau Daun</span>
+                                </div>
+                            </div>
+
+                            <a href="https://instagram.com/mamahoneyscrochet" target="_blank" rel="noopener noreferrer" 
+                               class="flex items-center justify-center gap-2 w-full bg-toska-600 hover:bg-toska-700 text-white font-semibold text-xs py-3 px-4 rounded-xl transition-colors shadow-sm">
+                                <i class="fa-brands fa-instagram"></i>
+                                <span>Pesan Cherry Crochet</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ==================== 3. HAND BAG & CROSSBODY BAG (FITUR COLOR SWITCHER) ==================== -->
+                <article data-category="bag" class="product-card bg-krem-100 rounded-3xl border-2 border-toska-500/40 overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col relative">
+                    <div class="p-4 pb-0">
+                        <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-krem-200 border border-krem-200 group">
+                            <span class="absolute top-3 left-3 z-10 bg-toska-700 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                                03 • Tas Rajut Chunky
+                            </span>
+                            <!-- Badge Varian Warna Aktif di Pojok Kanan Atas Foto -->
+                            <span id="bag-variant-pill" class="absolute top-3 right-3 z-10 bg-krem-50/95 text-charcoal-900 text-[11px] font-bold px-2.5 py-1 rounded-full shadow border border-krem-200">
+                                Krem + Bunga Marun
+                            </span>
+                            <!-- Foto Utama Tas (Berubah otomatis saat klik Color Switcher) -->
+                            <img id="img-bag" 
+                                 src="foto4.jpeg" 
+                                 onerror="this.onerror=null; this.src='foto4.jpeg.jpeg';"
+                                 alt="Hand Bag & Crossbody Bag Crochet" 
+                                 class="w-full h-full object-cover fade-img">
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-heading font-bold text-xl text-charcoal-900 mb-2">
+                            Hand Bag & Crossbody Bag Crochet
+                        </h3>
+                        <p class="text-sm text-charcoal-800 leading-relaxed mb-4">
+                            Tas rajut <em>chunky t-shirt yarn</em> bertekstur tebal yang kokoh menjaga bentuk tas tetap tegak namun tetap ringan dan modis. Dilengkapi aksen bunga mawar kain 3D yang elegan di bagian depan. Tersedia model <em>hand bag</em> (tenteng) dan <em>crossbody bag</em>.
+                        </p>
+
+                        <!-- FITUR COLOR SWITCHER INTERAKTIF (KREM, BIRU NAVY, MERAH) -->
+                        <div class="mt-auto pt-4 border-t border-krem-200">
+                            <div class="bg-krem-50 rounded-2xl p-3.5 border border-krem-200 mb-4">
+                                <div class="flex items-center justify-between mb-2.5">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-toska-700">Pilih Warna Tas:</span>
+                                    <span id="bag-color-label" class="text-xs font-bold text-charcoal-900">Krem (Bunga Marun)</span>
+                                </div>
+                                
+                                <!-- 3 Tombol Lingkaran Color Switch -->
+                                <div class="flex items-center gap-3.5">
+                                    <!-- Tombol 1: Krem -->
+                                    <button type="button" onclick="switchBagColor('krem')" id="swatch-krem" aria-label="Pilih Warna Krem"
+                                            class="bag-swatch w-9 h-9 rounded-full border border-black/15 shadow-sm transition-all ring-2 ring-offset-2 ring-toska-600 scale-105 flex items-center justify-center"
+                                            style="background-color: #E6C79C;" title="Krem / Beige">
+                                        <i class="fa-solid fa-check text-xs text-charcoal-900 swatch-check"></i>
+                                    </button>
+
+                                    <!-- Tombol 2: Biru Navy -->
+                                    <button type="button" onclick="switchBagColor('navy')" id="swatch-navy" aria-label="Pilih Warna Biru Navy"
+                                            class="bag-swatch w-9 h-9 rounded-full border border-black/15 shadow-sm transition-all opacity-85 hover:opacity-100 flex items-center justify-center"
+                                            style="background-color: #1E2952;" title="Biru Navy (Crossbody)">
+                                        <i class="fa-solid fa-check text-xs text-white swatch-check hidden"></i>
+                                    </button>
+
+                                    <!-- Tombol 3: Merah -->
+                                    <button type="button" onclick="switchBagColor('merah')" id="swatch-merah" aria-label="Pilih Warna Merah"
+                                            class="bag-swatch w-9 h-9 rounded-full border border-black/15 shadow-sm transition-all opacity-85 hover:opacity-100 flex items-center justify-center"
+                                            style="background-color: #E14B4B;" title="Merah / Coral">
+                                        <i class="fa-solid fa-check text-xs text-white swatch-check hidden"></i>
+                                    </button>
+
+                                    <span class="text-[11px] text-charcoal-800 ml-auto leading-tight text-right">
+                                        Klik warna untuk<br>lihat foto tas
+                                    </span>
+                                </div>
+                            </div>
+
+                            <a href="https://instagram.com/mamahoneyscrochet" target="_blank" rel="noopener noreferrer" 
+                               class="flex items-center justify-center gap-2 w-full bg-toska-600 hover:bg-toska-700 text-white font-semibold text-xs py-3 px-4 rounded-xl transition-colors shadow-sm">
+                                <i class="fa-brands fa-instagram"></i>
+                                <span id="bag-cta-text">Pesan Tas Warna Krem</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ==================== 4. CHARACTER CROCHET (AMIGURUMI) ==================== -->
+                <article data-category="keychain" class="product-card bg-krem-100 rounded-3xl border border-krem-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="p-4 pb-0">
+                        <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-sky-100 border border-krem-200 group">
+                            <span class="absolute top-3 left-3 z-10 bg-toska-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                                04 • Amigurumi
+                            </span>
+                            <!-- Switcher 2 Foto Karakter (Kucing & Penguin) -->
+                            <div class="absolute top-3 right-3 z-10 flex gap-1 bg-krem-50/90 p-1 rounded-full shadow border border-krem-200">
+                                <button type="button" onclick="switchCharPhoto(0)" id="char-btn-0" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-toska-600 text-white transition-colors">
+                                    Kucing
+                                </button>
+                                <button type="button" onclick="switchCharPhoto(1)" id="char-btn-1" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold text-charcoal-800 hover:bg-krem-200 transition-colors">
+                                    Penguin
+                                </button>
+                            </div>
+                            <img id="img-character" 
+                                 src="foto6.jpeg" 
+                                 onerror="this.onerror=null; this.src='foto6.jpeg.jpeg';"
+                                 alt="Character Crochet Mamahoneys Crochet" 
+                                 class="w-full h-full object-cover fade-img group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-heading font-bold text-xl text-charcoal-900 mb-2">
+                            Character Crochet (Amigurumi)
+                        </h3>
+                        <p class="text-sm text-charcoal-800 leading-relaxed mb-5">
+                            Boneka rajut karakter berukuran saku dengan ring gantungan kunci. Dikerjakan dengan detail halus mulai dari sulaman wajah, rona pipi lembut, hingga aksesori pakaian seperti pita pink, baju terusan biru berkancing, dan topi penguin.
+                        </p>
+
+                        <!-- Color Palette Rekomendasi Warna -->
+                        <div class="mt-auto pt-4 border-t border-krem-200">
+                            <p class="text-xs font-bold uppercase tracking-wider text-toska-700 mb-2.5">Rekomendasi Color Palette:</p>
+                            <div class="grid grid-cols-2 gap-2 mb-5">
+                                <div class="flex items-center gap-2 bg-krem-50 px-2.5 py-1.5 rounded-xl border border-krem-200">
+                                    <span class="w-4 h-4 rounded-full shrink-0 border border-black/10" style="background-color: #FAF8F5;"></span>
+                                    <span class="text-xs font-medium text-charcoal-900">Putih Gading</span>
+                                </div>
+                                <div class="flex items-center gap-2 bg-krem-50 px-2.5 py-1.5 rounded-xl border border-krem-200">
+                                    <span class="w-4 h-4 rounded-full shrink-0 border border-black/10" style="background-color: #2563EB;"></span>
+                                    <span class="text-xs font-medium text-charcoal-900">Biru Cerah</span>
+                                </div>
+                                <div class="flex items-center gap-2 bg-krem-50 px-2.5 py-1.5 rounded-xl border border-krem-200">
+                                    <span class="w-4 h-4 rounded-full shrink-0 border border-black/10" style="background-color: #F472B6;"></span>
+                                    <span class="text-xs font-medium text-charcoal-900">Pink Pita</span>
+                                </div>
+                                <div class="flex items-center gap-2 bg-krem-50 px-2.5 py-1.5 rounded-xl border border-krem-200">
+                                    <span class="w-4 h-4 rounded-full shrink-0 border border-black/10" style="background-color: #FACC15;"></span>
+                                    <span class="text-xs font-medium text-charcoal-900">Kuning</span>
+                                </div>
+                            </div>
+
+                            <a href="https://instagram.com/mamahoneyscrochet" target="_blank" rel="noopener noreferrer" 
+                               class="flex items-center justify-center gap-2 w-full bg-toska-600 hover:bg-toska-700 text-white font-semibold text-xs py-3 px-4 rounded-xl transition-colors shadow-sm">
+                                <i class="fa-brands fa-instagram"></i>
+                                <span>Pesan Character Crochet</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ==================== 5. FRUIT / STRAWBERRY KEYCHAIN ==================== -->
+                <article data-category="keychain" class="product-card bg-krem-100 rounded-3xl border border-krem-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="p-4 pb-0">
+                        <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-rose-100 border border-krem-200 group">
+                            <span class="absolute top-3 left-3 z-10 bg-toska-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                                05 • Fruit Series
+                            </span>
+                            <img src="foto7.jpeg" 
+                                 onerror="this.onerror=null; this.src='foto7.jpeg.jpeg';"
+                                 alt="Fruit Strawberry Keychain Mamahoneys Crochet" 
+                                 class="w-full h-full object-cover fade-img group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-heading font-bold text-xl text-charcoal-900 mb-2">
+                            Fruit / Strawberry Keychain
+                        </h3>
+                        <p class="text-sm text-charcoal-800 leading-relaxed mb-5">
+                            Gantungan kunci bertema buah-buahan segar dengan bentuk tiga dimensi yang penuh dan padat. Bentuk buah stroberi merah lengkap dengan kelopak daun hijau, tangkai, dan detail bintik-bintik putih kecil di seluruh permukaan buah pada ring gantungan logam.
+                        </p>
+
+                        <!-- Color Palette Rekomendasi Warna -->
+                        <div class="mt-auto pt-4 border-t border-krem-200">
+                            <p class="text-xs font-bold uppercase tracking-wider text-toska-700 mb-2.5">Rekomendasi Color Palette:</p>
+                            <div class="grid grid-cols-2 gap-2 mb-5">
+                                <div class="flex items-center gap-2 bg-krem-50 px-2.5 py-1.5 rounded-xl border border-krem-200">
+                                    <span class="w-4 h-4 rounded-full shrink-0 border border-black/10" style="background-color: #E11D48;"></span>
+                                    <span class="text-xs font-medium text-charcoal-900">Merah Stroberi</span>
+                                </div>
+                                <div class="flex items-center gap-2 bg-krem-50 px-2.5 py-1.5 rounded-xl border border-krem-200">
+                                    <span class="w-4 h-4 rounded-full shrink-0 border border-black/10" style="background-color: #FBCFE8;"></span>
+                                    <span class="text-xs font-medium text-charcoal-900">Pink Susu</span>
+                                </div>
+                                <div class="flex items-center gap-2 bg-krem-50 px-2.5 py-1.5 rounded-xl border border-krem-200">
+                                    <span class="w-4 h-4 rounded-full shrink-0 border border-black/10" style="background-color: #22C55E;"></span>
+                                    <span class="text-xs font-medium text-charcoal-900">Hijau Kelopak</span>
+                                </div>
+                                <div class="flex items-center gap-2 bg-krem-50 px-2.5 py-1.5 rounded-xl border border-krem-200">
+                                    <span class="w-4 h-4 rounded-full shrink-0 border border-black/10" style="background-color: #FB923C;"></span>
+                                    <span class="text-xs font-medium text-charcoal-900">Oranye Jeruk</span>
+                                </div>
+                            </div>
+
+                            <a href="https://instagram.com/mamahoneyscrochet" target="_blank" rel="noopener noreferrer" 
+                               class="flex items-center justify-center gap-2 w-full bg-toska-600 hover:bg-toska-700 text-white font-semibold text-xs py-3 px-4 rounded-xl transition-colors shadow-sm">
+                                <i class="fa-brands fa-instagram"></i>
+                                <span>Pesan Fruit Keychain</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ==================== KARTU AJAKAN CUSTOM ==================== -->
+                <div class="bg-gradient-to-br from-toska-600 to-toska-800 text-white rounded-3xl p-8 flex flex-col justify-between shadow-md">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-white/15 flex items-center justify-center mb-6">
+                            <i class="fa-solid fa-wand-magic-sparkles text-2xl text-toska-100"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-toska-200">Request Khusus</span>
+                        <h3 class="font-heading font-bold text-2xl sm:text-3xl mt-1.5 mb-4">
+                            Punya Ide Rajutan Lain di Luar Katalog?
+                        </h3>
+                        <p class="text-sm text-toska-50 leading-relaxed mb-4">
+                            Kami dengan senang hati membantu mewujudkan hadiah ulang tahun, suvenir acara, maupun gantungan karakter favorit dengan warna benang pilihan Anda sendiri.
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-white/15">
+                        <a href="#custom-order" class="inline-flex items-center justify-center gap-2 w-full bg-krem-50 hover:bg-krem-100 text-toska-800 font-bold text-sm py-3.5 px-4 rounded-xl transition-colors shadow-sm">
+                            <span>Lihat Info Custom Order</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION CUSTOM ORDER & REQUEST ==================== -->
+    <section id="custom-order" class="py-16 sm:py-20 bg-krem-100 border-y border-krem-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-toska-700 rounded-[2rem] p-8 sm:p-12 lg:p-14 text-white relative overflow-hidden shadow-xl">
+                <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-toska-600/60 pointer-events-none"></div>
+                <div class="absolute -left-16 -bottom-16 w-56 h-56 rounded-full bg-toska-800/70 pointer-events-none"></div>
+
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8">
+                        <span class="inline-block bg-toska-800/80 text-toska-100 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+                            Custom Order & Request
+                        </span>
+                        <h2 class="font-heading font-bold text-2xl sm:text-4xl leading-tight mb-4">
+                            Wujudkan Desain & Warna Rajutan Impianmu
+                        </h2>
+                        <p class="text-toska-50 text-sm sm:text-base leading-relaxed mb-6">
+                            Ingin kombinasi warna yang disesuaikan dengan selera, atau punya ide bentuk rajutan lain di luar katalog di atas? <strong>Mamahoneys Crochet</strong> menerima pesanan <em>custom</em> mulai dari warna, ukuran, hingga model khusus.
+                        </p>
+                        <div class="flex flex-wrap gap-3 text-xs sm:text-sm font-medium text-toska-100">
+                            <span class="flex items-center gap-1.5 bg-white/10 px-3.5 py-1.5 rounded-full">
+                                <i class="fa-solid fa-check text-toska-200"></i> Konsultasi Desain via DM
+                            </span>
+                            <span class="flex items-center gap-1.5 bg-white/10 px-3.5 py-1.5 rounded-full">
+                                <i class="fa-solid fa-check text-toska-200"></i> Pilihan Warna Benang Lengkap
+                            </span>
+                            <span class="flex items-center gap-1.5 bg-white/10 px-3.5 py-1.5 rounded-full">
+                                <i class="fa-solid fa-check text-toska-200"></i> Bisa Request Model Khusus
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-4 flex flex-col items-center lg:items-end text-center">
+                        <div class="bg-krem-50 text-charcoal-900 p-6 rounded-2xl shadow-lg w-full max-w-sm">
+                            <p class="text-xs font-bold uppercase tracking-wider text-toska-600 mb-1">Direct Message Instagram</p>
+                            <p class="font-heading font-bold text-xl mb-4">@mamahoneyscrochet</p>
+                            <a href="https://instagram.com/mamahoneyscrochet" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-center gap-2 w-full bg-toska-600 hover:bg-toska-700 text-white font-bold text-sm py-3.5 px-5 rounded-xl shadow-sm transition-all">
+                                <i class="fa-brands fa-instagram text-lg"></i>
+                                <span>Kirim DM Sekarang</span>
+                            </a>
+                            <button type="button" onclick="copyIgHandle()" class="mt-3.5 inline-flex items-center gap-1.5 text-xs font-semibold text-charcoal-800 hover:text-toska-700 underline underline-offset-4">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Salin username Instagram</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PANDUAN PENTING SEBELUM MEMESAN (BUYER'S GUIDE) ==================== -->
+    <section id="panduan" class="py-16 sm:py-24 bg-krem-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-toska-600 font-bold text-xs sm:text-sm uppercase tracking-widest">Buyer's Guide</span>
+                <h2 class="font-heading font-bold text-3xl sm:text-4xl text-charcoal-900 mt-2 mb-4">
+                    Informasi Penting Sebelum Memesan
+                </h2>
+                <p class="text-charcoal-800 text-sm sm:text-base">
+                    Agar pengalaman berbelanja Anda semakin nyaman dan sesuai ekspektasi, mohon perhatikan beberapa hal berikut sebelum melakukan pemesanan.
+                </p>
+            </div>
+
+            <!-- 4 Kartu Buyer's Guide -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 1. 100% Handmade -->
+                <div class="bg-krem-100 rounded-3xl p-6 border border-krem-200 hover:border-toska-500/40 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-toska-100 text-toska-700 flex items-center justify-center mb-5">
+                        <i class="fa-solid fa-hands-holding-circle text-xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-charcoal-900 mb-2">
+                        100% Handmade
+                    </h3>
+                    <p class="text-sm text-charcoal-800 leading-relaxed">
+                        Setiap produk dirajut satu per satu dengan tangan, sehingga ukuran, kerapatan rajutan, atau ekspresi wajah karakter memiliki keunikan alami tersendiri yang eksklusif.
+                    </p>
+                </div>
+
+                <!-- 2. Sistem Pre-Order -->
+                <div class="bg-krem-100 rounded-3xl p-6 border border-krem-200 hover:border-toska-500/40 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-toska-100 text-toska-700 flex items-center justify-center mb-5">
+                        <i class="fa-regular fa-calendar-check text-xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-charcoal-900 mb-2">
+                        Sistem Pre-Order (PO)
+                    </h3>
+                    <p class="text-sm text-charcoal-800 leading-relaxed">
+                        Sebagian besar produk (terutama tas rajut dan pesanan <em>custom</em>) dibuat <em>made by order</em> dengan estimasi waktu pengerjaan <strong>3–7 hari kerja</strong> sesuai antrean dan kerumitan.
+                    </p>
+                </div>
+
+                <!-- 3. Akurasi Warna -->
+                <div class="bg-krem-100 rounded-3xl p-6 border border-krem-200 hover:border-toska-500/40 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-toska-100 text-toska-700 flex items-center justify-center mb-5">
+                        <i class="fa-solid fa-palette text-xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-charcoal-900 mb-2">
+                        Akurasi Warna
+                    </h3>
+                    <p class="text-sm text-charcoal-800 leading-relaxed">
+                        Warna benang pada foto katalog dapat tampak sedikit berbeda dengan aslinya akibat pencahayaan studio dan pengaturan kontras layar ponsel masing-masing.
+                    </p>
+                </div>
+
+                <!-- 4. Tips Perawatan -->
+                <div class="bg-krem-100 rounded-3xl p-6 border border-krem-200 hover:border-toska-500/40 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-toska-100 text-toska-700 flex items-center justify-center mb-5">
+                        <i class="fa-solid fa-soap text-xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-charcoal-900 mb-2">
+                        Tips Perawatan
+                    </h3>
+                    <p class="text-sm text-charcoal-800 leading-relaxed">
+                        Cuci secara manual (<em>hand wash</em>) dengan air dingin dan deterjen lembut tanpa disikat keras, lalu keringkan dengan cara diangin-anginkan (hindari mesin pengering).
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-krem-200/70 border-t border-krem-200 pt-12 pb-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 pb-8 border-b border-krem-300/70">
+                <div class="text-center md:text-left">
+                    <span class="font-heading font-bold text-2xl text-charcoal-900">Mamahoneys Crochet</span>
+                    <p class="text-sm text-charcoal-800 mt-1">Rajutan Homemade Lembut, Padat & Penuh Kehangatan.</p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-6 text-sm font-semibold text-charcoal-800">
+                    <a href="#katalog" class="hover:text-toska-700 transition-colors">Katalog Produk</a>
+                    <a href="#custom-order" class="hover:text-toska-700 transition-colors">Custom Order</a>
+                    <a href="#panduan" class="hover:text-toska-700 transition-colors">Panduan Pembeli</a>
+                    <a href="https://instagram.com/mamahoneyscrochet" target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center gap-2 text-toska-700 font-bold hover:text-toska-800">
+                        <i class="fa-brands fa-instagram text-lg"></i>
+                        <span>@mamahoneyscrochet</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-charcoal-800 gap-3">
+                <p>&copy; 2026 Mamahoneys Crochet. Hak Cipta Dilindungi.</p>
+                <p>100% Handmade dengan Sepenuh Hati.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notifikasi Toast saat Salin Username -->
+    <div id="toast-notif" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-toska-800 text-white text-sm font-semibold px-5 py-3 rounded-2xl shadow-xl border border-toska-600">
+        <i class="fa-solid fa-circle-check text-toska-200"></i>
+        <span id="toast-text">Username @mamahoneyscrochet berhasil disalin!</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT INTERAKSI ==================== -->
+    <script>
+        // Data Varian Warna Tas (Langsung merujuk ke file foto1.jpeg - foto8.jpeg tanpa spasi)
+        const bagVariants = {
+            krem: {
+                img: 'foto4.jpeg',
+                fallback: 'foto4.jpeg.jpeg',
+                pill: 'Krem + Bunga Marun',
+                label: 'Krem (Bunga Marun)',
+                cta: 'Pesan Tas Warna Krem'
+            },
+            navy: {
+                img: 'foto3.jpeg',
+                fallback: 'foto3.jpeg.jpeg',
+                pill: 'Navy + Dusty Pink',
+                label: 'Biru Navy (Crossbody)',
+                cta: 'Pesan Tas Biru Navy'
+            },
+            merah: {
+                img: 'foto8.jpeg',
+                fallback: 'foto8.jpeg.jpeg',
+                pill: 'Merah + Bunga Pink',
+                label: 'Merah / Coral (Bunga Pink)',
+                cta: 'Pesan Tas Warna Merah'
+            }
+        };
+
+        let activeBagColor = 'krem';
+
+        // Data 2 Foto Karakter (Kucing: foto6.jpeg & Penguin: foto5.jpeg)
+        const charPhotos = [
+            {
+                src: 'foto6.jpeg',
+                fallback: 'foto6.jpeg.jpeg'
+            },
+            {
+                src: 'foto5.jpeg',
+                fallback: 'foto5.jpeg.jpeg'
+            }
+        ];
+        let activeCharIndex = 0;
+
+        // ==================== FITUR COLOR SWITCHER TAS ====================
+        function switchBagColor(colorKey) {
+            const variant = bagVariants[colorKey];
+            if (!variant || activeBagColor === colorKey) return;
+            activeBagColor = colorKey;
+
+            const bagImg = document.getElementById('img-bag');
+            const bagPill = document.getElementById('bag-variant-pill');
+            const bagLabel = document.getElementById('bag-color-label');
+            const bagCta = document.getElementById('bag-cta-text');
+
+            // Efek transisi halus saat gambar berganti
+            bagImg.classList.add('fade-out');
+            setTimeout(() => {
+                bagImg.onerror = function() {
+                    this.onerror = null;
+                    this.src = variant.fallback;
+                };
+                bagImg.src = variant.img;
+                bagImg.classList.remove('fade-out');
+            }, 160);
+
+            // Perbarui teks varian warna
+            bagPill.textContent = variant.pill;
+            bagLabel.textContent = variant.label;
+            bagCta.textContent = variant.cta;
+
+            // Perbarui cincin aktif pada tombol swatch
+            document.querySelectorAll('.bag-swatch').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-offset-2', 'ring-toska-600', 'scale-105');
+                btn.classList.add('opacity-85');
+                const checkIcon = btn.querySelector('.swatch-check');
+                if (checkIcon) checkIcon.classList.add('hidden');
+            });
+
+            const activeBtn = document.getElementById('swatch-' + colorKey);
+            activeBtn.classList.add('ring-2', 'ring-offset-2', 'ring-toska-600', 'scale-105');
+            activeBtn.classList.remove('opacity-85');
+            const activeCheck = activeBtn.querySelector('.swatch-check');
+            if (activeCheck) activeCheck.classList.remove('hidden');
+        }
+
+        // Toggle 2 Foto Karakter (Kucing & Penguin)
+        function switchCharPhoto(index) {
+            if (activeCharIndex === index) return;
+            activeCharIndex = index;
+
+            const charImg = document.getElementById('img-character');
+            const item = charPhotos[index];
+
+            charImg.classList.add('fade-out');
+            setTimeout(() => {
+                charImg.onerror = function() {
+                    this.onerror = null;
+                    this.src = item.fallback;
+                };
+                charImg.src = item.src;
+                charImg.classList.remove('fade-out');
+            }, 150);
+
+            [0, 1].forEach(i => {
+                const btn = document.getElementById('char-btn-' + i);
+                if (i === index) {
+                    btn.classList.add('bg-toska-600', 'text-white');
+                    btn.classList.remove('text-charcoal-800', 'hover:bg-krem-200');
+                } else {
+                    btn.classList.remove('bg-toska-600', 'text-white');
+                    btn.classList.add('text-charcoal-800', 'hover:bg-krem-200');
+                }
+            });
+        }
+
+        // Filter Kategori Katalog
+        function filterProducts(category) {
+            const cards = document.querySelectorAll('.product-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.remove('bg-krem-100', 'text-charcoal-800', 'hover:bg-krem-200');
+                    btn.classList.add('bg-toska-600', 'text-white', 'shadow-sm');
+                } else {
+                    btn.classList.remove('bg-toska-600', 'text-white', 'shadow-sm');
+                    btn.classList.add('bg-krem-100', 'text-charcoal-800', 'hover:bg-krem-200');
+                }
+            });
+
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Toggle Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Salin Username Instagram + Notifikasi Toast
+        function copyIgHandle() {
+            const tempInput = document.createElement('input');
+            tempInput.value = '@mamahoneyscrochet';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('toast-notif');
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
